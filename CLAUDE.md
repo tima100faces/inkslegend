@@ -5,13 +5,22 @@ ExtendScript (.jsx) for Adobe Illustrator that generates an ink color legend str
 
 Version lives only in the header comment of `src/InkLegend.jsx` (currently 1.1.0).
 
+## Esko Production (utility script)
+Exports the active document to Esko PDF with no dialogs. The Esko Data Exchange plug-in is an ExtendScript library:
+`new ExternalObject("lib:" + <PDFExport_*.aip bundle path>)` (the **bundle** path — the inner Mach-O path fails with I/O error) defines
+`EskoPDFExport` with properties (`outputPath`, `trimBoxMode`, `errorCode`, `errorMessage`, ...) and method `exportPDF()`.
+`app.sendScriptMessage` does NOT work for it. Defaults of the object equal the dialog defaults. Name rule: `PH` + digits kept,
+otherwise `[A-Za-z0-9_]`, max 10 chars. Output folder is asked on first run / Option held, stored in `Folder.userData/EskoProduction/`.
+
 ## Tech stack
 - **Script:** ExtendScript (.jsx) — ES3-level JavaScript, runs inside Adobe Illustrator
 - **No build step, no obfuscation, no dist.** Single source file: `src/InkLegend.jsx`
 
 ## Project structure
 ```
-src/InkLegend.jsx              ← Single source file — edit this only
+src/InkLegend.jsx              ← The InkLegend script — single source file
+src/Esko Production.jsx        ← Separate small utility: silent export to Esko PDF (not part of InkLegend; no version, no release)
+tests/esko-name.test.js        ← `node tests/esko-name.test.js` — checks the file-name normalizer of Esko Production
 README.md                      ← Public user docs (install, usage, settings)
 img/                           ← README screenshots. Neutral demo data ONLY (rule 9): no real company
                                  name/logo, no local paths, no client file names
@@ -21,7 +30,8 @@ docs/STATUS.md                 ← Current state: done / verified / known issues
 `tasks/` exists only while a task file is pending (see Agent rules).
 
 ## Workflow
-- Edit only `src/InkLegend.jsx`. Users get just that one file — nothing else to ship.
+- InkLegend: edit only `src/InkLegend.jsx`. Users get just that one file — nothing else to ship.
+- `src/Esko Production.jsx` is a separate utility script; it does not touch InkLegend.
 - No dist/, no build, no obfuscator.
 
 ## Key constraints — ExtendScript on macOS 26+
