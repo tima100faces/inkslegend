@@ -78,6 +78,7 @@ function main() {
         loadEskoPlugin();
         var job = new EskoPDFExport();
         job.outputPath = outFile.fsName;
+        job.embedImages = true;    // boolean only; the RIP cannot reach linked files on the designer's server
         job.exportPDF();
         if (job.errorCode !== 0) throw new Error(job.errorMessage || job.formattedExportMessage || ("code " + job.errorCode));
     } finally {

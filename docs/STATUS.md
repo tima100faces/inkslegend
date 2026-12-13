@@ -2,13 +2,14 @@
 
 **Level:** Lightweight. Single file: `src/InkLegend.jsx` (ExtendScript, Illustrator). **Version: 1.1.0.**
 
-## Esko Production (added 2026-12-13, not committed yet)
+## Esko Production (added 2026-12-13)
 Separate utility `src/Esko Production.jsx`: silent export of the open document to Esko PDF into a remembered folder, file name
 normalized (`PH12345 ...` -> `PH12345.pdf`; other names -> `[A-Za-z0-9_]`, max 10 chars). Works through the plug-in's own
 `EskoPDFExport` object (see CLAUDE.md). Verified in Illustrator 2026 on temp docs, isolated settings: name cases, overwrite,
 unsaved doc, RGB doc (Esko error shown), missing folder (error shown); output PDF is a genuine Esko DeskPack NDL file.
-Not verified: first-run folder dialog and Option-to-change (modal, can't be driven from a test), a real network volume,
-Windows, and whether the PDF is accepted by the production RIP.
+Fix after first real use: the RIP could not find server-linked images, so the script now sets `embedImages = true`
+(boolean only; a number throws). Checked on a real document with server links: no external references left, images embedded.
+Owner confirmed it works in production. Not verified: Windows.
 
 ## Last done (2026-10-13)
 - Logo is now embedded (`PlacedItem.embed()`) into the `InkLegend` group after generation —
